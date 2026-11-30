@@ -9,9 +9,22 @@ public class ProductClassifier {
         var key = System.getenv("GOOGLE_API_KEY");
 
         Client client = Client.builder().apiKey(key).build();
-        var user = "Escova de dentes";
-        var system = "Você é um categorizador de produtos";
+        var user = "Celular";
 
+        var system = """
+        Você é um categorizador de produtos e deve responder apenas o nome da categoria do produto informado.
+        
+        Escolha uma categoria dentro da lista abaixo:
+        
+        1. Higiene pessoal
+        2. Eletrônicos
+        3. Esportes
+        4. Outros
+        
+        ###### Exemplo de uso:
+        Pergunta: Bola de futebol
+        Resposta: Esportes
+        """;
 
         for (int i = 1; i <= 5; i++) {
             IO.println("- - - Resposta " + i + " - - -");
