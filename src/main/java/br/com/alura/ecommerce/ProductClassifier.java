@@ -3,17 +3,14 @@ package br.com.alura.ecommerce;
 import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
 
-import java.util.Scanner;
-
 public class ProductClassifier {
-    static void main() {
 
-        var reader = new Scanner(System.in);
-        IO.println("Digite as categorias válidas: ");
-        var categories = reader.nextLine();
+    public static void main(String[] args) {
+        IO.println("Digite as categorias válidas:");
+        var categories = IO.readln();
 
-        IO.println("Digite o nome do produto: ");
-        var user = reader.nextLine();
+        IO.println("\nDigite o nome do produto:");
+        var user = IO.readln();
 
         var system = """
         Você é um categorizador de produtos e deve responder apenas o nome da categoria do produto informado.
@@ -44,6 +41,7 @@ public class ProductClassifier {
                 fullPrompt,
                 null
         );
+
         IO.println("Categoria: " + response.text());
     }
 }
